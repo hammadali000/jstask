@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hours to Seconds Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .converter-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+        input[type="number"] {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter-box">
+        <h2>Hours to Seconds Converter</h2>
+        <p> Mention Hours:</p>  
+        <input type="number" id="hoursInput" placeholder="Enter hours" min="0" step="any">
+        <br>
+        <button onclick="convertToSeconds()">Convert</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        function convertToSeconds() {
+            let hours = document.getElementById("hoursInput").value;            
+            if (hours === "" || hours < 0) {
+                document.getElementById("result").innerText = "Please enter valid hours!";
+                document.getElementById("result").style.color = "red";
+                return;
+            }
+            let seconds = hours * 3600;
+            document.getElementById("result").innerText = `${hours} Hours = ${seconds.toLocaleString()} Seconds `;
+            document.getElementById("result").style.color = "#007bff";
+        }
+    </script>
+</body>
+</html>

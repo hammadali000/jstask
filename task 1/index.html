@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age to Days Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .converter-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+        input [type="number"] {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1vw;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="converter-box">
+        <h2>Age to Days Converter</h2>
+        <p> Enter your age in years.</p>
+        
+        <input type="number" id="ageInput" placeholder="Mention your age in years." min="0">
+        <br>
+        
+        <button onclick="convertToDays()">Convert</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function convertToDays() {
+            let age = document.getElementById("ageInput").value;
+            if (age === "" || age < 0) {
+                document.getElementById("result").innerText = "Please enter a valid age!";
+                document.getElementById("result").style.color = "red";
+                return;
+            }
+            let days = age * 365;
+            document.getElementById("result").innerText = `Your age is ${days} days.`;
+            document.getElementById("result").style.color = "#28a745";
+        }
+    </script>
+
+</body>
+</html>

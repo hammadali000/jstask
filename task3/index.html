@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Number Finder</title>
+    <style>
+        body {
+             font-family: Arial, sans-serif;
+         background: #f4f4f9; 
+         display:flex; 
+          justify-content: center;
+           align-items: center; 
+           height: 100vh;
+            margin: 0;
+         }
+        .box { background: white;
+             padding: 30px;
+              border-radius: 10px;
+               box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                text-align: center;
+                 max-width: 400px;
+                  width: 100%;
+                 }
+        input { width: 80%;
+             padding: 10px;
+              margin: 15px 0; 
+              border: 1px solid #ccc;
+               border-radius: 5px;
+                font-size: 16px; }
+        button { background-color:  #6f42c1; 
+            color: white;
+             border: none;
+              padding: 10px 20px;
+               font-size: 16px; 
+               border-radius: 5px;
+                cursor: pointer; }
+        button:hover {
+             background-color: #59359a; }
+        #result { margin-top: 20px;
+             font-size: 18px;
+              font-weight: bold;
+               color: #333; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Next Number Finder</h2>
+        <p>Enter Any Number:</p>
+        
+        <input type="text" id="numInput" placeholder="E.g., 5 or 5.5">
+        <br>
+        <button onclick="findNextValue()">Find Next Number</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function findNextValue() {
+            let inputVal = document.getElementById("numInput").value.trim();
+            if (inputVal === "" || isNaN(inputVal)) {
+                document.getElementById("result").innerText = "Please enter a valid number!";
+                document.getElementById("result").style.color = "red";
+                return;
+            }
+            let nextNumber;
+            let typeStr = "";
+            if (inputVal.includes('.')) {
+                typeStr = "Float";
+                let originalFloat = parseFloat(inputVal);                
+                nextNumber = (originalFloat + 0.1).toFixed(inputVal.split('.')[1].length);
+            } else {
+                typeStr = "Integer";
+                let originalInt = parseInt(inputVal);
+                nextNumber = originalInt + 1;
+            }
+            document.getElementById("result").innerHTML = `
+                Detected Type: <strong>${typeStr}</strong> <br>
+                Next Number: <strong>${nextNumber}</strong>
+            `;
+            document.getElementById("result").style.color = "#6f42c1";
+        }
+    </script>
+
+</body>
+</html>
